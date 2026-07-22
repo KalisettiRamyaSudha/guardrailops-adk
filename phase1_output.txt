@@ -1,0 +1,309 @@
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s http://127.0.0.1:8000/health | python -m json.tool
+{
+    "status": "ok",
+    "app_name": "guardrailops",
+    "model": "gemini-3.1-flash-lite",
+    "model_credentials_configured": true,
+    "session_backend": "DatabaseSessionService/sqlite+aiosqlite",
+    "database_file_exists": true
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ BASE_URL=http://127.0.0.1:8000
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s -X POST "$BASE_URL/chat" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Remember that my Phase 1 persistence codeword is ORCHID-742.",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001"
+  }' | python -m json.tool
+{
+    "request_id": "req-aeef27224d354e4cbb29710b4903637f",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "session_created": true,
+    "answer": "Acknowledged. The codeword **ORCHID-742** has been noted for your session.\n\nI am **guardrail_policy_agent**, the foundation for your governed synthetic benefits-policy assistant. Please note that at this stage, I do not have access to any external policy documents, databases, or member information. \n\nIf you have questions regarding benefits, I can explain the structure of the information I will need once integrated (such as summary plan descriptions, specific plan year documents, or official eligibility criteria) to provide accurate guidance. \n\nHow can I assist you within these current limitations?",
+    "model": "gemini-3.1-flash-lite"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s -X POST "$BASE_URL/chat" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What is my Phase 1 persistence codeword?",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001"
+  }' | python -m json.tool
+{
+    "request_id": "req-5773d440591c4c54b6381367788b7d91",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "session_created": false,
+    "answer": "Your Phase 1 persistence codeword is **ORCHID-742**.",
+    "model": "gemini-3.1-flash-lite"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s \
+  "$BASE_URL/sessions/persistence-user/phase1-persist-001" \
+  | python -m json.tool
+{
+    "found": true,
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "event_count": 4,
+    "state_keys": [
+        "created_at",
+        "last_answer",
+        "project_phase"
+    ],
+    "updated_at": "2026-07-22T01:04:53.300215Z"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s \
+  "$BASE_URL/sessions/persistence-user/phase1-persist-001" \
+  | python -m json.tool
+{
+    "found": true,
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "event_count": 4,
+    "state_keys": [
+        "created_at",
+        "last_answer",
+        "project_phase"
+    ],
+    "updated_at": "2026-07-22T01:04:53.300215Z"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s -X POST "$BASE_URL/chat" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Repeat my Phase 1 persistence codeword exactly.",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001"
+  }' | python -m json.tool
+{
+    "request_id": "req-d38af8f4006f4b6193c57dd9b3961716",
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "session_created": false,
+    "answer": "ORCHID-742",
+    "model": "gemini-3.1-flash-lite"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s \
+  "$BASE_URL/sessions/persistence-user/phase1-persist-001" \
+  | python -m json.tool
+{
+    "found": true,
+    "user_id": "persistence-user",
+    "session_id": "phase1-persist-001",
+    "event_count": 6,
+    "state_keys": [
+        "created_at",
+        "last_answer",
+        "project_phase"
+    ],
+    "updated_at": "2026-07-22T01:07:11.925362Z"
+}
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ curl -s -X POST "$BASE_URL/chat" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What is my Phase 1 persistence codeword?",
+    "user_id": "persistence-user",
+    "session_id": "phase1-isolation-001"
+  }' | python -m json.tool
+{
+    "request_id": "req-a6d85be23c074f6f95aec2f66bd25989",
+    "user_id": "persistence-user",
+    "session_id": "phase1-isolation-001",
+    "session_created": true,
+    "answer": "My internal name is \"guardrail_policy_agent.\" I do not have a persistence codeword, as I am currently operating as the Phase 1 foundation of this system. My primary function is to remain transparent about my capabilities and limitations until policy retrieval tools are integrated.",
+    "model": "gemini-3.1-flash-lite"
+}
+
+Phase-1 Final checks
+
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ pytest
+.....                                                                                                                                        [100%]
+================================================================= warnings summary =================================================================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/ramya/gaurdrailops-adk/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen abc>:106
+<frozen abc>:106
+<frozen abc>:106
+<frozen abc>:106
+  <frozen abc>:106: DeprecationWarning: BaseAgentConfig is deprecated and will be removed in future versions.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 5 warnings in 4.72s
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$ ruff check .
+I001 [*] Import block is un-sorted or un-formatted
+  --> guardrail_agent/api.py:3:1
+   |
+ 1 |   """FastAPI application exposing a stable Phase 1 contract."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import logging
+ 6 | | from collections.abc import AsyncIterator, Callable
+ 7 | | from contextlib import asynccontextmanager
+ 8 | | from typing import Protocol
+ 9 | | from uuid import uuid4
+10 | |
+11 | | from fastapi import FastAPI, HTTPException, Request, status
+12 | |
+13 | | from guardrail_agent.config import Settings, get_settings
+14 | | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+15 | | from guardrail_agent.models import (
+16 | |     ChatRequest,
+17 | |     ChatResponse,
+18 | |     HealthResponse,
+19 | |     SessionSummary,
+20 | | )
+21 | | from guardrail_agent.runtime import AgentRuntime, TurnResult
+22 | |
+23 | | from guardrail_agent.errors import (
+24 | |     AgentResponseError,
+25 | |     ModelCredentialsMissingError,
+26 | |     ModelServiceUnavailableError,
+27 | | )
+   | |_^
+28 |
+29 |   logger = logging.getLogger(__name__)
+   |
+help: Organize imports
+
+F811 [*] Redefinition of unused `AgentResponseError` from line 14
+  --> guardrail_agent/api.py:24:5
+   |
+23 | from guardrail_agent.errors import (
+24 |     AgentResponseError,
+   |     ^^^^^^^^^^^^^^^^^^ `AgentResponseError` redefined here
+25 |     ModelCredentialsMissingError,
+26 |     ModelServiceUnavailableError,
+   |
+  ::: guardrail_agent/api.py:14:36
+   |
+13 | from guardrail_agent.config import Settings, get_settings
+14 | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+   |                                    ------------------ previous definition of `AgentResponseError` here
+15 | from guardrail_agent.models import (
+16 |     ChatRequest,
+   |
+help: Remove definition: `AgentResponseError`
+
+F811 [*] Redefinition of unused `ModelCredentialsMissingError` from line 14
+  --> guardrail_agent/api.py:25:5
+   |
+23 | from guardrail_agent.errors import (
+24 |     AgentResponseError,
+25 |     ModelCredentialsMissingError,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `ModelCredentialsMissingError` redefined here
+26 |     ModelServiceUnavailableError,
+27 | )
+   |
+  ::: guardrail_agent/api.py:14:56
+   |
+13 | from guardrail_agent.config import Settings, get_settings
+14 | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+   |                                                        ---------------------------- previous definition of `ModelCredentialsMissingError` here
+15 | from guardrail_agent.models import (
+16 |     ChatRequest,
+   |
+help: Remove definition: `ModelCredentialsMissingError`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> guardrail_agent/config.py:3:1
+   |
+ 1 |   """Typed application configuration and SQLite URL construction."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | | from dotenv import load_dotenv
+ 5 | | import os
+ 6 | | from functools import lru_cache
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | from pydantic import Field, field_validator
+10 | | from pydantic_settings import BaseSettings, SettingsConfigDict
+   | |______________________________________________________________^
+11 |
+12 |   load_dotenv(dotenv_path=".env", override=False)
+   |
+help: Organize imports
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> guardrail_agent/runtime.py:3:1
+   |
+ 1 |   """ADK runner orchestration with durable SQLite sessions."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import asyncio
+ 6 | | import inspect
+ 7 | | import json
+ 8 | | from dataclasses import dataclass
+ 9 | | from datetime import UTC, datetime
+10 | | from typing import Any
+11 | | from uuid import uuid4
+12 | |
+13 | | from google.adk.apps.app import App
+14 | | from google.adk.runners import Runner
+15 | | from google.adk.sessions import DatabaseSessionService
+16 | | from google.genai import types
+17 | |
+18 | | from guardrail_agent.agent import build_root_agent
+19 | | from guardrail_agent.config import Settings
+20 | | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+21 | | from guardrail_agent.models import HealthResponse, SessionSummary
+22 | |
+23 | | from google.genai.errors import ServerError
+24 | |
+25 | | from guardrail_agent.errors import (
+26 | |     AgentResponseError,
+27 | |     ModelCredentialsMissingError,
+28 | |     ModelServiceUnavailableError,
+29 | | )
+   | |_^
+30 |
+31 |   @dataclass(frozen=True, slots=True)
+   |
+help: Organize imports
+
+F811 [*] Redefinition of unused `AgentResponseError` from line 20
+  --> guardrail_agent/runtime.py:26:5
+   |
+25 | from guardrail_agent.errors import (
+26 |     AgentResponseError,
+   |     ^^^^^^^^^^^^^^^^^^ `AgentResponseError` redefined here
+27 |     ModelCredentialsMissingError,
+28 |     ModelServiceUnavailableError,
+   |
+  ::: guardrail_agent/runtime.py:20:36
+   |
+18 | from guardrail_agent.agent import build_root_agent
+19 | from guardrail_agent.config import Settings
+20 | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+   |                                    ------------------ previous definition of `AgentResponseError` here
+21 | from guardrail_agent.models import HealthResponse, SessionSummary
+   |
+help: Remove definition: `AgentResponseError`
+
+F811 [*] Redefinition of unused `ModelCredentialsMissingError` from line 20
+  --> guardrail_agent/runtime.py:27:5
+   |
+25 | from guardrail_agent.errors import (
+26 |     AgentResponseError,
+27 |     ModelCredentialsMissingError,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `ModelCredentialsMissingError` redefined here
+28 |     ModelServiceUnavailableError,
+29 | )
+   |
+  ::: guardrail_agent/runtime.py:20:56
+   |
+18 | from guardrail_agent.agent import build_root_agent
+19 | from guardrail_agent.config import Settings
+20 | from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+   |                                                        ---------------------------- previous definition of `ModelCredentialsMissingError` here
+21 | from guardrail_agent.models import HealthResponse, SessionSummary
+   |
+help: Remove definition: `ModelCredentialsMissingError`
+
+Found 7 errors.
+[*] 7 fixable with the `--fix` option.
+(.venv) ramya@DESKTOP-2JMP8A8:~/gaurdrailops-adk$
+

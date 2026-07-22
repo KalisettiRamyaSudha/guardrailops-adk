@@ -11,7 +11,11 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Request, status
 
 from guardrail_agent.config import Settings, get_settings
-from guardrail_agent.errors import AgentResponseError, ModelCredentialsMissingError
+from guardrail_agent.errors import (
+    AgentResponseError,
+    ModelCredentialsMissingError,
+    ModelServiceUnavailableError,
+)
 from guardrail_agent.models import (
     ChatRequest,
     ChatResponse,
@@ -19,12 +23,6 @@ from guardrail_agent.models import (
     SessionSummary,
 )
 from guardrail_agent.runtime import AgentRuntime, TurnResult
-
-from guardrail_agent.errors import (
-    AgentResponseError,
-    ModelCredentialsMissingError,
-    ModelServiceUnavailableError,
-)
 
 logger = logging.getLogger(__name__)
 
